@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eliezer Pugahan | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --gold: #f5a623;
+        --dark: #0d1b2a;
+        --darker: #080f18;
+        --white: #f4f1ea;
+        --gray: #8892a4;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--darker);
+        color: var(--white);
+        font-family: 'Syne', sans-serif;
+        overflow-x: hidden;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.3rem 4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(8, 15, 24, 0.85);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(245, 166, 35, 0.15);
+      }
+
+      .logo {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.7rem;
+        color: var(--gold);
+        letter-spacing: 0.1em;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--white);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: var(--gold);
+      }
+
+      #hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-left {
+        padding: 9rem 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: var(--dark);
+      }
+
+      .hero-tag {
+        color: var(--gold);
+        font-family: 'Space Mono', monospace;
+        letter-spacing: 0.2em;
+        font-size: 0.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-name {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(4rem, 7vw, 7rem);
+        line-height: 0.95;
+        letter-spacing: 0.03em;
+      }
+
+      .hero-name span {
+        color: var(--gold);
+      }
+
+      .hero-title {
+        margin-top: 1rem;
+        color: var(--gray);
+        font-size: 1.1rem;
+      }
+
+      .hero-desc {
+        margin-top: 1.8rem;
+        line-height: 1.9;
+        color: rgba(244, 241, 234, 0.7);
+        max-width: 500px;
+      }
+
+      .hero-buttons {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 0.9rem 2rem;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: 0.3s;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .btn-primary {
+        background: var(--gold);
+        color: black;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 40px rgba(245, 166, 35, 0.3);
+      }
+
+      .btn-secondary {
+        border: 1px solid rgba(245, 166, 35, 0.4);
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+
+      .hero-right {
+        background: linear-gradient(135deg, #f5a623, #c17d0e);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .hero-right img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        mix-blend-mode: multiply;
+      }
+
+      section {
+        padding: 8rem 4rem;
+      }
+
+      .section-label {
+        color: var(--gold);
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        margin-bottom: 1rem;
+        font-family: 'Space Mono', monospace;
+      }
+
+      .section-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(3rem, 5vw, 5rem);
+        margin-bottom: 1rem;
+        letter-spacing: 0.05em;
+      }
+
+      .section-title span {
+        color: var(--gold);
+      }
+
+      .about-text {
+        max-width: 700px;
+        line-height: 1.9;
+        color: rgba(244, 241, 234, 0.7);
+      }
+
+      #gallery {
+        background: var(--dark);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        margin-top: 4rem;
+      }
+
+      .gallery-main,
+      .gallery-thumb {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+
+      .gallery-main {
+        height: 620px;
+      }
+
+      .gallery-side {
+        display: grid;
+        gap: 2rem;
+      }
+
+      .gallery-thumb {
+        height: 300px;
+      }
+
+      .gallery-main img,
+      .gallery-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+
+      .gallery-main:hover img,
+      .gallery-thumb:hover img {
+        transform: scale(1.05);
+      }
+
+      .gallery-caption {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 2rem 1.5rem 1.2rem;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+        font-family: 'Space Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      #designs {
+        background: var(--darker);
+      }
+
+      .design-grid {
+        margin-top: 4rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      /* FIXED: height: auto so cards expand to fit landscape images too */
+      .design-card {
+        overflow: hidden;
+        border-radius: 20px;
+        background: #111;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+        transition: 0.35s;
+        height: auto;
+      }
+
+      .design-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+      }
+
+      /* FIXED: height: auto + object-fit: contain so no cropping on landscape images */
+      .design-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: 0.5s;
+        object-fit: contain;
+      }
+
+      .design-card:hover img {
+        transform: scale(1.05);
+      }
+
+      #contact {
+        background: var(--dark);
+      }
+
+      .contact-box {
+        margin-top: 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-item {
+        background: rgba(245, 166, 35, 0.05);
+        border: 1px solid rgba(245, 166, 35, 0.1);
+        padding: 1rem 1.2rem;
+        border-radius: 12px;
+      }
+
+      footer {
+        padding: 2rem;
+        text-align: center;
+        border-top: 1px solid rgba(245, 166, 35, 0.1);
+        color: var(--gray);
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 900px) {
+        nav {
+          padding: 1rem 2rem;
+        }
+
+        nav ul {
+          gap: 1rem;
+        }
+
+        #hero {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-left {
+          padding: 8rem 2rem 4rem;
+        }
+
+        section {
+          padding: 5rem 2rem;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-main {
+          height: 450px;
+        }
+
+        .gallery-thumb {
+          height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">EHP</div>
+
+      <ul>
+        <li><a href="#gallery">Photos</a></li>
+        <li><a href="#designs">Designs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <section id="hero">
+      <div class="hero-left">
+        <p class="hero-tag">// Portfolio 2026</p>
+
+        <h1 class="hero-name">ELIEZER <span>PUGAHAN</span></h1>
+
+        <p class="hero-title">Graphic Designer & Visual Storyteller</p>
+
+        <p class="hero-desc">
+          Creative designer focused on cinematic visuals, digital aesthetics, branding, and visual
+          storytelling. Passionate about creating meaningful and visually striking work.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#gallery" class="btn btn-primary">View Photos</a>
+          <a href="#designs" class="btn btn-secondary">My Designs</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img src="hero.jpg" alt="Hero Image" />
+      </div>
+    </section>
+
+    <section id="gallery">
+      <p class="section-label">// Photography</p>
+
+      <h2 class="section-title">Photo <span>Gallery</span></h2>
+
+      <p class="about-text">
+        Selected portraits and cinematic photography showcasing visual direction, mood, and creative
+        aesthetics.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-main">
+          <img src="photo.jpg" alt="Photo 1" />
+          <div class="gallery-caption">Cinematic Portrait</div>
+        </div>
+
+        <div class="gallery-side">
+          <div class="gallery-thumb">
+            <img src="photo2.jpg" alt="Photo 2" />
+            <div class="gallery-caption">Studio Mood</div>
+          </div>
+
+          <div class="gallery-thumb">
+            <img src="photo3.jpg" alt="Photo 3" />
+            <div class="gallery-caption">Creative Lighting</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="designs">
+      <p class="section-label">// Creative Works</p>
+
+      <h2 class="section-title">My <span>Designs</span></h2>
+
+      <p class="about-text">
+        A curated collection of posters, branding, visual concepts, edits, and digital creative
+        work.
+      </p>
+
+      <div class="design-grid">
+        <div class="design-card">
+          <img src="design1.jpg" alt="Design 1" />
+        </div>
+
+        <div class="design-card">
+          <img src="design2.jpg" alt="Design 2" />
+        </div>
+
+        <div class="design-card">
+          <img src="design3.jpg" alt="Design 3" />
+        </div>
+
+        <div class="design-card">
+          <img src="design4.jpg" alt="Design 4" />
+        </div>
+
+        <div class="design-card">
+          <img src="design5.jpg" alt="Design 5" />
+        </div>
+
+        <div class="design-card">
+          <img src="design6.jpg" alt="Design 6" />
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <p class="section-label">// Contact</p>
+
+      <h2 class="section-title">Let's <span>Work</span> Together</h2>
+
+      <p class="about-text">
+        Open for collaborations, commissions, creative projects, and freelance opportunities.
+      </p>
+
+      <div class="contact-box">
+        <div class="contact-item">Email: Honorjayar@gmail.com</div>
+
+        <div class="contact-item">Instagram: @Eleeeyeeee</div>
+
+        <div class="contact-item">Facebook: Eliezer Honor Pugahan</div>
+      </div>
+    </section>
+
+    <footer>© 2026 Eliezer Pugahan — Portfolio</footer>
+  </body>
+</html>
