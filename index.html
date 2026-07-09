@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <meta name="description" content="Futuristic 3D interactive portfolio" />
+    <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <!-- ===================== LOADER ===================== -->
+    <div id="loader" role="status" aria-live="polite">
+      <div class="loader-icon-wrap">
+        <div class="loader-ring"></div>
+        <div class="loader-ring r2"></div>
+        <img src="assets/loader/loader-icon.png" alt="" />
+      </div>
+      <div class="loader-text">Initializing Portfolio...</div>
+      <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+      <div class="loader-pct">0%</div>
+    </div>
+
+    <!-- ===================== BACKDROP ===================== -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="scroll-progress"></div>
+
+    <!-- ===================== NAV ===================== -->
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Primary">
+        <div class="nav-logo nav-logo-slot"></div>
+        <ul class="nav-links" id="nav-links"></ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" aria-label="Toggle light and dark theme">
+            <span class="theme-icon-slot"></span>
+          </button>
+          <button
+            class="nav-burger"
+            id="nav-burger"
+            aria-label="Open menu"
+          ></button>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="theme-toggle" aria-label="Toggle light and dark theme">
+        <span class="theme-icon-slot"></span>
+      </button>
+    </div>
+
+    <main>
+      <!-- ===================== HERO ===================== -->
+      <section id="home">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Portfolio / 2026</div>
+            <h1 id="hero-name-slot"></h1>
+            <div class="hero-roles">
+              <div class="hero-roles-track" id="hero-roles-track"></div>
+            </div>
+            <p class="hero-desc" id="hero-desc">
+              Building clean, considered interfaces and visuals — where design
+              and code meet.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                id="hero-btn-primary"
+                href="#projects"
+              ></a>
+              <a
+                class="btn btn-ghost"
+                id="hero-btn-secondary"
+                href="#contact"
+              ></a>
+            </div>
+          </div>
+          <div class="hero-frame-wrap">
+            <div class="hero-frame" id="hero-frame">
+              <div class="hud-corner tl"></div>
+              <div class="hud-corner tr"></div>
+              <div class="hud-corner bl"></div>
+              <div class="hud-corner br"></div>
+              <div class="hero-frame-inner">
+                <img id="hero-image" src="" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-cue">
+          <span>SCROLL</span>
+          <div class="line"></div>
+        </div>
+      </section>
+
+      <!-- ===================== ABOUT ===================== -->
+      <section id="about" class="section">
+        <div class="about-grid">
+          <div class="holo-panel glass">
+            <div class="holo-ring"><span id="holo-initials"></span></div>
+            <div class="holo-name" id="holo-name"></div>
+            <div class="holo-role" id="holo-role"></div>
+          </div>
+          <div class="about-text">
+            <div class="eyebrow">Who I Am</div>
+            <h2 id="about-heading"></h2>
+            <p id="about-text"></p>
+            <div class="counters" id="counters"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SKILLS ===================== -->
+      <section id="skills" class="section">
+        <div class="section-head">
+          <div class="eyebrow">Toolkit</div>
+          <h2>Skills</h2>
+        </div>
+        <div class="hex-grid" id="hex-grid"></div>
+      </section>
+
+      <!-- ===================== PROJECTS ===================== -->
+      <section id="projects" class="section">
+        <div class="section-head">
+          <div class="eyebrow">Selected Work</div>
+          <h2>Projects</h2>
+        </div>
+        <div class="project-grid" id="project-grid"></div>
+      </section>
+
+      <!-- ===================== 3D SHOWCASE ===================== -->
+      <section id="showcase" class="section">
+        <div class="section-head">
+          <div class="eyebrow">Orbit View</div>
+          <h2>Project Constellation</h2>
+        </div>
+        <div class="showcase-canvas-wrap">
+          <canvas id="showcase-canvas"></canvas>
+          <div class="showcase-hint">MOVE YOUR CURSOR TO EXPLORE</div>
+        </div>
+      </section>
+
+      <!-- ===================== EXPERIENCE / TIMELINE ===================== -->
+      <section id="experience" class="section">
+        <div class="section-head">
+          <div class="eyebrow">Path So Far</div>
+          <h2>Experience</h2>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <!-- ===================== CONTACT ===================== -->
+      <section id="contact" class="section">
+        <div class="section-head">
+          <div class="eyebrow">Get In Touch</div>
+          <h2>Contact</h2>
+        </div>
+        <form class="contact-console glass" id="contact-form">
+          <div class="field">
+            <label for="field-name">Name</label>
+            <input
+              type="text"
+              id="field-name"
+              name="name"
+              required
+              autocomplete="name"
+            />
+          </div>
+          <div class="field">
+            <label for="field-email">Email</label>
+            <input
+              type="email"
+              id="field-email"
+              name="email"
+              required
+              autocomplete="email"
+            />
+          </div>
+          <div class="field">
+            <label for="field-message">Message</label>
+            <textarea id="field-message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary contact-submit">
+            Send Message
+          </button>
+          <div class="contact-note" id="contact-email-note"></div>
+        </form>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+      <div class="footer-divider"></div>
+      <div class="footer-row">
+        <div class="footer-brand" id="footer-brand"></div>
+        <div class="footer-social" id="footer-social"></div>
+      </div>
+      <div class="footer-copy">
+        © <span id="footer-year"></span> — Built By Eliezer H. Pugahan. Press
+        "T" to toggle theme.
+      </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <script src="config.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/three-scene.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
