@@ -129,9 +129,9 @@ const PORTFOLIO_CONFIG = {
         "Designed and developed a responsive personal portfolio showcasing projects, technical skills, and professional experience.",
       image: "assets/projects/project-5.jpg",
       thumb: "assets/thumbnails/thumb-5.jpg",
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com/example",
-      caseStudyUrl: "https://example.com/case-study",
+      liveUrl: "https://kael-cloud.github.io/portfolio/",
+      githubUrl: "https://kael-cloud.github.io/portfolio/",
+      caseStudyUrl: "https://kael-cloud.github.io/portfolio/",
       tags: ["Visual Design", "Maintenance"],
     },
     {
